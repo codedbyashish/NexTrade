@@ -1,22 +1,17 @@
 import axios from "axios";
-import { API_BASE_URL } from "../config/api";
 
-const CLIENT_FINNHUB_KEY = import.meta.env.VITE_FINNHUB_API_KEY;
-
-const marketClient = CLIENT_FINNHUB_KEY
-  ? axios.create({
-      baseURL: "https://finnhub.io/api/v1",
-      params: { token: CLIENT_FINNHUB_KEY },
-    })
-  : axios.create({
-      baseURL: `${API_BASE_URL}/api/market`,
-    });
+const finnhubClient = axios.create({
+  baseURL: "https://finnhub.io/api/v1",
+  params: {
+    token: import.meta.env.VITE_FINNHUB_API_KEY,
+  },
+});
 
 const delay = (ms) => new Promise((res) => setTimeout(res, ms));
 
 export const getstocksprice = async (symbol) => {
   try {
-    const response = await marketClient.get("/quote", {
+    const response = await finnhubClient.get("/quote", {
       params: { symbol },
     });
 
@@ -32,8 +27,7 @@ export const getstocksprice = async (symbol) => {
 
 export const getCompanyProfile = async (symbol) => {
   try {
-    const endpoint = CLIENT_FINNHUB_KEY ? "/stock/profile2" : "/profile";
-    const response = await marketClient.get(endpoint, {
+    const response = await finnhubClient.get("/stock/profile2", {
       params: { symbol },
     });
 
@@ -49,9 +43,11 @@ export const getCompanyProfile = async (symbol) => {
 
 export const getBasicFinancials = async (symbol) => {
   try {
-    const endpoint = CLIENT_FINNHUB_KEY ? "/stock/metric" : "/financials";
-    const response = await marketClient.get(endpoint, {
-      params: CLIENT_FINNHUB_KEY ? { symbol, metric: "all" } : { symbol },
+    const response = await finnhubClient.get("/stock/metric", {
+      params: {
+        symbol,
+        metric: "all",
+      },
     });
 
     return response.data;
@@ -66,9 +62,12 @@ export const getBasicFinancials = async (symbol) => {
 
 export const getCompanyNews = async (symbol, from, to) => {
   try {
-    const endpoint = CLIENT_FINNHUB_KEY ? "/company-news" : "/news";
-    const response = await marketClient.get(endpoint, {
-      params: { symbol, from, to },
+    const response = await finnhubClient.get("/company-news", {
+      params: {
+        symbol,
+        from,
+        to,
+      },
     });
 
     return response.data;
@@ -82,9 +81,8 @@ export const getCandles = async (symbol, days = 14) => {
   try {
     const to = Math.floor(Date.now() / 1000);
     const from = to - days * 24 * 60 * 60;
-    const endpoint = CLIENT_FINNHUB_KEY ? "/stock/candle" : "/candles";
 
-    const response = await marketClient.get(endpoint, {
+    const response = await finnhubClient.get("/stock/candle", {
       params: {
         symbol,
         resolution: "D",
@@ -104,7 +102,7 @@ export const getCandles = async (symbol, days = 14) => {
 
 export const searchSymbols = async (query) => {
   try {
-    const response = await marketClient.get("/search", {
+    const response = await finnhubClient.get("/search", {
       params: { q: query },
     });
 
