@@ -67,6 +67,7 @@ export default function AccountSettings() {
     };
 
     localStorage.setItem("user", JSON.stringify(updatedUser));
+    window.dispatchEvent(new Event("auth-change"));
 
     setEditField(null);
     setSavedField(key);
@@ -77,6 +78,7 @@ export default function AccountSettings() {
   const handleLogout = () => {
     localStorage.removeItem("user");
     localStorage.removeItem("token");
+    window.dispatchEvent(new Event("auth-change"));
     navigate("/login");
   };
 

@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import style from "./landingPage.module.css";
 import Header from "../Components/Header";
 import Trusted from "./Trusted";
@@ -7,6 +8,19 @@ import Footer from "../Components/Footer";
 import { Link } from "react-router-dom";
 
 const LandingPage = () => {
+  const [isAuthenticated, setIsAuthenticated] = useState(() =>
+    Boolean(localStorage.getItem("token"))
+  );
+
+  useEffect(() => {
+    const syncAuth = () => setIsAuthenticated(Boolean(localStorage.getItem("token")));
+    window.addEventListener("auth-change", syncAuth);
+    window.addEventListener("storage", syncAuth);
+    return () => {
+      window.removeEventListener("auth-change", syncAuth);
+      window.removeEventListener("storage", syncAuth);
+    };
+  }, []);
 
   return (
     <>
@@ -36,10 +50,14 @@ const LandingPage = () => {
           </div>
 
           <div className={style.btnRow}>
-            <Link className={style.link} to="/login">
-            <button className={style.btnPrimary}>Get started</button>
+            <Link className={style.link} to={isAuthenticated ? "/dashboard" : "/login"}>
+              <button className={style.btnPrimary}>
+                {isAuthenticated ? "Go to Dashboard" : "Get started"}
+              </button>
             </Link>
-            <button className={style.btnSecondary}>▶ Watch Demo</button>
+            <Link className={style.link} to="/products/stocks">
+              <button className={style.btnSecondary}>▶ Explore Terminal</button>
+            </Link>
           </div>
         </div>
 

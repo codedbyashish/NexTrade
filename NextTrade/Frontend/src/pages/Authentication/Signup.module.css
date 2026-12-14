@@ -278,12 +278,34 @@ cursor:not-allowed;
 transform:none;
 }
 
+.errorMsg{
+font-size:13px;
+font-weight:600;
+color:#ef4444;
+text-align:center;
+margin:0;
+animation:fadeIn .3s ease both;
+}
+
 .message1{
 font-size:13px;
 font-weight:600;
 color:var(--brand-green);
 text-align:center;
+margin:0;
 animation:fadeIn .4s ease both;
+}
+
+.srOnly:where(:not(:focus-within, :active)) {
+position: absolute !important;
+clip-path: inset(50%) !important;
+overflow: hidden !important;
+width: 1px !important;
+height: 1px !important;
+margin: -1px !important;
+padding: 0 !important;
+border: 0 !important;
+white-space: nowrap !important;
 }
 
 .loginText{
@@ -354,8 +376,20 @@ opacity:1!important;
   line-height: 1.6;
 
   color: var(--text-secondary);
+}
 
+.termsLabel {
   cursor: pointer;
+}
+
+.termsLink {
+  color: var(--brand-green);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.termsLink:hover {
+  text-decoration: underline;
 }
 
 .termsRow input[type="checkbox"] {

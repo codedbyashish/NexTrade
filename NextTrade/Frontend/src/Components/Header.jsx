@@ -1,10 +1,25 @@
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { RiArrowDownSLine } from "react-icons/ri";
 
 import style from "./Header.module.css";
 import ToggleTheme from "./Toggle";
+import UserDropdown from "../pages2/DashboardHeader/Profile/Userdropdown";
 
 const Header = () => {
+  const [isAuthenticated, setIsAuthenticated] = useState(() =>
+    Boolean(localStorage.getItem("token"))
+  );
+
+  useEffect(() => {
+    const syncAuth = () => setIsAuthenticated(Boolean(localStorage.getItem("token")));
+    window.addEventListener("auth-change", syncAuth);
+    window.addEventListener("storage", syncAuth);
+    return () => {
+      window.removeEventListener("auth-change", syncAuth);
+      window.removeEventListener("storage", syncAuth);
+    };
+  }, []);
   return (
     <div className={style.navbar}>
       {/* LOGO */}
@@ -114,13 +129,24 @@ const Header = () => {
         <div className={style.button}>
           <ToggleTheme />
 
-          <Link className={style.link} to="/login">
-            <button>Login</button>
-          </Link>
+          {isAuthenticated ? (
+            <>
+              <Link className={style.link} to="/dashboard">
+                <button type="button">Dashboard</button>
+              </Link>
+              <UserDropdown />
+            </>
+          ) : (
+            <>
+              <Link className={style.link} to="/login">
+                <button type="button">Login</button>
+              </Link>
 
-          <Link className={style.link} to="/signup">
-            <button>Signup</button>
-          </Link>
+              <Link className={style.link} to="/signup">
+                <button type="button">Signup</button>
+              </Link>
+            </>
+          )}
         </div>
       </nav>
     </div>

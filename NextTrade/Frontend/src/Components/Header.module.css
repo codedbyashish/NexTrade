@@ -222,7 +222,7 @@ nav ul{
 
 
 
-.button button{
+.button > a > button{
   height: 42px;
   padding: 0 18px;
 
@@ -279,7 +279,7 @@ nav ul{
   box-shadow: 0 10px 24px rgba(34, 197, 94, 0.35);
 }
 
-.button button:active{
+.button > a > button:active{
   transform: translateY(0);
 }
 
@@ -322,7 +322,7 @@ nav ul{
     gap: 8px;
   }
 
-  .button button{
+  .button > a > button{
     height: 38px;
     padding: 0 14px;
     font-size: 13px;

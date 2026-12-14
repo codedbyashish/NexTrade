@@ -1,30 +1,55 @@
 import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { User, LogOut, ChevronDown } from "lucide-react";
+import { User, LogOut, ChevronDown, LayoutGrid } from "lucide-react";
 import styles from "./UserDropdown.module.css";
 
-export default function UserDropdown() {
-  const [open, setOpen] = useState(false);
-  const ref = useRef(null);
-  const navigate = useNavigate();
+function readStoredUser() {
+  try {
+    const raw = localStorage.getItem("user");
+    const parsed = raw ? JSON.parse(raw) : null;
+    if (parsed && typeof parsed === "object") {
+      return {
+        name: parsed.name || "Trader",
+        planLabel: parsed.planLabel || "PRO MEMBER",
+        initials: parsed.initials || "",
+      };
+    }
+  } catch {
+    // Ignore malformed localStorage data
+  }
 
-  // ✅ get real logged-in user from localStorage
-  const storedUser = JSON.parse(localStorage.getItem("user"));
-
-  // fallback if not logged in
-  const user = storedUser || {
+  return {
     name: "Guest User",
     planLabel: "FREE MEMBER",
     initials: "GU",
   };
+}
 
-  // ✅ auto-generate initials if missing
+export default function UserDropdown() {
+  const [open, setOpen] = useState(false);
+  const [user, setUser] = useState(readStoredUser);
+  const ref = useRef(null);
+  const navigate = useNavigate();
+
   const getInitials = (name = "") =>
     name
-      .split(" ")
+      .trim()
+      .split(/\s+/)
+      .filter(Boolean)
       .map((n) => n[0])
       .join("")
-      .toUpperCase();
+      .slice(0, 2)
+      .toUpperCase() || "U";
+
+  useEffect(() => {
+    const syncUser = () => setUser(readStoredUser());
+    window.addEventListener("auth-change", syncUser);
+    window.addEventListener("storage", syncUser);
+    return () => {
+      window.removeEventListener("auth-change", syncUser);
+      window.removeEventListener("storage", syncUser);
+    };
+  }, []);
 
   useEffect(() => {
     const handler = (e) => {
@@ -42,9 +67,9 @@ export default function UserDropdown() {
   const handleLogout = () => {
     setOpen(false);
 
-    // ✅ clear login session properly
     localStorage.removeItem("user");
     localStorage.removeItem("token");
+    window.dispatchEvent(new Event("auth-change"));
 
     navigate("/login");
   };
@@ -52,12 +77,12 @@ export default function UserDropdown() {
   return (
     <div className={styles.wrapper} ref={ref}>
       <button
+        type="button"
         className={styles.chip}
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
         aria-haspopup="true"
       >
-        {/* ✅ FIXED: dynamic initials */}
         <div className={styles.avatar}>
           {user.initials || getInitials(user.name)}
         </div>
@@ -86,6 +111,16 @@ export default function UserDropdown() {
           <div className={styles.divider} />
 
           <button
+            type="button"
+            className={styles.item}
+            onClick={() => goTo("/dashboard")}
+          >
+            <LayoutGrid size={15} />
+            Dashboard
+          </button>
+
+          <button
+            type="button"
             className={styles.item}
             onClick={() => goTo("/dashboard/profile")}
           >
@@ -96,6 +131,7 @@ export default function UserDropdown() {
           <div className={styles.divider} />
 
           <button
+            type="button"
             className={`${styles.item} ${styles.itemDanger}`}
             onClick={handleLogout}
           >
