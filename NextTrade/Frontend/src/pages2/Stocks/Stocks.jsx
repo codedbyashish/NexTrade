@@ -13,7 +13,7 @@ import {
 } from "../../api/stockapi"
 import styles from "./Stock.module.css";
 import PerformanceInsights from "./Components/PerformanceInsights/PerformanceInsights";
-import Footer from "./Components/Footer/Footer";
+import Footer from "../Components/PageFooter/PageFooter";
 
 function Stocks() {
   const { darkmode } = useTheme();

@@ -28,3 +28,18 @@
 .separator {
   color: #666;
 }
+
+.statusLink {
+  color: inherit;
+  text-decoration: none;
+  border-radius: 4px;
+}
+
+.statusLink:hover {
+  text-decoration: underline;
+}
+
+.statusLink:focus-visible {
+  outline: 2px solid #22c55e;
+  outline-offset: 2px;
+}

@@ -7,7 +7,7 @@ import OrderHistory from "./Components/OrderHistory/OrderHistory";
 import ExecutionAnalytics from "./Components/ExecutionAnalytics/ExecutionAnalytics";
 import SmartAlerts from "./Components/SmartAlerts/SmartAlerts";
 import EquityCurvePreview from "./Components/EquityCurvePreview/EquityCurvePreview";
-import Footer from "./Components/Footer/Footer";
+import Footer from "../Components/PageFooter/PageFooter";
 import styles from "./Trading.module.css";
 
 function Trading() {

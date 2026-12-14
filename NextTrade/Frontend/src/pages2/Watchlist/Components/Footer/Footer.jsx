@@ -1,17 +1,28 @@
-import React from "react";
+import { Link, useLocation } from "react-router-dom";
+import { WATCHLIST_FOOTER_LINKS } from "../../../../data/footerPagesData";
 import styles from "./Footer.module.css";
 
 function Footer() {
+  const year = new Date().getFullYear();
+  const location = useLocation();
+
   return (
     <footer className={styles.footer}>
       <p className={styles.copy}>
-        © 2024 <span className={styles.brand}>NexTrade</span> Financial Inc. All rights reserved.
+        © {year} <span className={styles.brand}>NexTrade</span> Financial Inc. All rights reserved.
       </p>
-      <div className={styles.links}>
-        <a href="#">Risk Disclosure</a>
-        <a href="#">Privacy Policy</a>
-        <a href="#">Help Terminal</a>
-      </div>
+      <nav className={styles.links} aria-label="Watchlist footer links">
+        {WATCHLIST_FOOTER_LINKS.map((item) => (
+          <Link
+            key={item.label}
+            to={item.to}
+            state={{ from: location.pathname }}
+            className={styles.link}
+          >
+            {item.label}
+          </Link>
+        ))}
+      </nav>
     </footer>
   );
 }

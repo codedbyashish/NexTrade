@@ -1,15 +1,17 @@
 .footer {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
+  gap: 12px;
   padding: 20px 24px;
   margin-top: 40px;
-  border-top: 1px solid var(--border);
+  border-top: 1px solid var(--border-color);
 }
 
 .copy {
   font-size: 13px;
-  color: var(--text-muted);
+  color: var(--muted-text, var(--text-secondary));
   margin: 0;
 }
 
@@ -20,16 +22,27 @@
 
 .links {
   display: flex;
+  flex-wrap: wrap;
   gap: 24px;
 }
 
-.links a {
+.link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
   font-size: 13px;
   color: #3b82f6;
   text-decoration: none;
   transition: color 0.15s;
+  border-radius: 4px;
 }
 
-.links a:hover {
+.link:hover {
   color: #60a5fa;
+  text-decoration: underline;
+}
+
+.link:focus-visible {
+  outline: 2px solid var(--brand-green);
+  outline-offset: 2px;
 }

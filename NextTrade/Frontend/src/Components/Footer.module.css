@@ -23,6 +23,12 @@
   gap: 16px;
 }
 
+.logoLink {
+  text-decoration: none;
+  align-self: flex-start;
+  border-radius: 4px;
+}
+
 .logo {
   font-size: 24px;
   font-weight: 700;
@@ -43,11 +49,16 @@
 }
 
 .socialIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   width: 36px;
   height: 36px;
   border: none;
   border-radius: 8px;
   background: var(--stat-bg);
+  color: var(--text-primary);
+  text-decoration: none;
   cursor: pointer;
   transition: 0.3s;
 }
@@ -82,12 +93,29 @@
 .linkItem {
   font-size: 14px;
   color: var(--text-primary);
-  cursor: pointer;
-  transition: 0.3s;
 }
 
-.linkItem:hover {
+.link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  font-size: 14px;
+  color: var(--text-primary);
+  text-decoration: none;
+  transition: color 0.2s;
+  border-radius: 4px;
+}
+
+.link:hover {
   color: var(--brand-green);
+}
+
+.link:focus-visible,
+.logoLink:focus-visible,
+.socialIcon:focus-visible,
+.bottomIconBtn:focus-visible {
+  outline: 2px solid var(--brand-green);
+  outline-offset: 2px;
 }
 
 .divider {
@@ -113,12 +141,17 @@
 }
 
 .bottomIconBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   width: 36px;
   height: 36px;
   border: none;
   border-radius: 8px;
   background: var(--border-secondary);
   color: var(--text-primary);
+  text-decoration: none;
+  font-weight: 600;
   cursor: pointer;
   transition: 0.3s;
 }

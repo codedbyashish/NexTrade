@@ -1,6 +1,10 @@
+import { Link, useLocation } from "react-router-dom";
 import styles from "./Footer.module.css";
 
 export default function Footer() {
+  const location = useLocation();
+  const year = new Date().getFullYear();
+
   return (
     <footer className={styles.footer}>
       <div className={styles.left}>
@@ -9,9 +13,13 @@ export default function Footer() {
 
         <span className={styles.separator}>|</span>
 
-        <span>
+        <Link
+          to="/market-status"
+          state={{ from: location.pathname }}
+          className={styles.statusLink}
+        >
           MARKET STATUS: <span className={styles.green}>OPEN</span>
-        </span>
+        </Link>
 
         <span className={styles.separator}>|</span>
 
@@ -19,11 +27,17 @@ export default function Footer() {
       </div>
 
       <div className={styles.right}>
-        <span>© 2026 NEXTRADE FINANCIAL INC.</span>
+        <span>© {year} NEXTRADE FINANCIAL INC.</span>
 
         <span className={styles.separator}>|</span>
 
-        <span className={styles.green}>PREMIUM TERMINAL</span>
+        <Link
+          to="/pricing"
+          state={{ from: location.pathname }}
+          className={`${styles.statusLink} ${styles.green}`}
+        >
+          PREMIUM TERMINAL
+        </Link>
       </div>
     </footer>
   );

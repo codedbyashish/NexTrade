@@ -5,7 +5,7 @@ import HoldingsTable from "./Components/HoldingsTable/HoldingsTable";
 import AssetAllocation from "./Components/AssetAllocation/AssetAllocation";
 import RecentActivity from "./Components/RecentActivity/RecentActivity";
 import styles from "./Portfolio.module.css";
-import Footer from "./Components/Footer/Footer";
+import Footer from "../Components/PageFooter/PageFooter";
 
 function Portfolio() {
   const { data, loading, error } = usePortfolio();
