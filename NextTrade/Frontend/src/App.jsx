@@ -1,20 +1,27 @@
-import { useEffect } from "react";
+import { lazy, Suspense, useEffect } from "react";
 import { createBrowserRouter, Outlet, RouterProvider, useLocation } from "react-router-dom";
 
 import LandingPage from "./pages/LandingPage";
-import InfoPage from "./pages/InfoPage/InfoPage";
 import ProtectedRoute from "./Components/ProtectedRoute";
 import Layout from "./Components/Layout";
-import Dashboard from "./pages2/Dashboard";
-import Stocks from "./pages2/Stocks/Stocks";
-import Portfolio from "./pages2/Portfolio/Portfolio";
-import Trading from "./pages2/Trading/Trading";
-import Watchlist from "./pages2/Watchlist/Watchlist";
 import Login from "./pages/Authentication/Login";
 import Signup from "./pages/Authentication/Signup";
 
 import useTheme, { ThemeProvider } from "./Context/ThemeContext";
-import Profile from "./pages2/DashboardHeader/Profile/Profile";
+
+const InfoPage = lazy(() => import("./pages/InfoPage/InfoPage"));
+const Dashboard = lazy(() => import("./pages2/Dashboard"));
+const Stocks = lazy(() => import("./pages2/Stocks/Stocks"));
+const Portfolio = lazy(() => import("./pages2/Portfolio/Portfolio"));
+const Trading = lazy(() => import("./pages2/Trading/Trading"));
+const Watchlist = lazy(() => import("./pages2/Watchlist/Watchlist"));
+const Profile = lazy(() => import("./pages2/DashboardHeader/Profile/Profile"));
+
+const RouteFallback = (
+  <div style={{ padding: "2rem", textAlign: "center", color: "var(--muted-text)" }}>
+    Loading...
+  </div>
+);
 
 function RootLayout() {
   const { pathname } = useLocation();
@@ -23,7 +30,11 @@ function RootLayout() {
     window.scrollTo(0, 0);
   }, [pathname]);
 
-  return <Outlet />;
+  return (
+    <Suspense fallback={RouteFallback}>
+      <Outlet />
+    </Suspense>
+  );
 }
 
 const router = createBrowserRouter([

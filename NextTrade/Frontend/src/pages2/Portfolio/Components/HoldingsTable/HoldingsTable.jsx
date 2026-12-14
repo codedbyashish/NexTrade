@@ -1,4 +1,3 @@
-import React from "react";
 import { useNavigate } from "react-router-dom";
 import { ArrowUpRight, ArrowDownRight, Inbox } from "lucide-react";
 import { formatCurrency } from "../../utils/formatCurrency";

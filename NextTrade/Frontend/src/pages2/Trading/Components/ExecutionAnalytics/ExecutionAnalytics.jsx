@@ -1,4 +1,3 @@
-import React from "react";
 import { BarChart3, Clock } from "lucide-react";
 import styles from "./ExecutionAnalytics.module.css";
 

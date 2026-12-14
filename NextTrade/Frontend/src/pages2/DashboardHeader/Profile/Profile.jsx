@@ -1,4 +1,5 @@
-import { useState, useRef, useEffect } from "react";
+import { useState, useRef } from "react";
+import { useNavigate } from "react-router-dom";
 import {
   Pencil,
   Camera,
@@ -10,32 +11,31 @@ import styles from "./Profile.module.css";
 
 export default function AccountSettings() {
   const fileInputRef = useRef(null);
+  const navigate = useNavigate();
 
   const [image, setImage] = useState(null);
   const [editField, setEditField] = useState(null);
   const [savedField, setSavedField] = useState(null);
 
-  // default user state
-  const [user, setUser] = useState({
-    name: "",
-    email: "",
-    mobile: "",
-    createdAt: "",
-    uid: "NT-7741-AB",
-    plan: "PRO MEMBER",
-  });
+  // default user state synced from localStorage on initial render
+  const [user, setUser] = useState(() => {
+    let storedUser;
+    try {
+      storedUser = JSON.parse(localStorage.getItem("user") || "{}");
+    } catch {
+      storedUser = {};
+    }
 
-  // ✅ FIX: sync with localStorage (THIS FIXES MOBILE ISSUE)
-  useEffect(() => {
-    const storedUser = JSON.parse(
-      localStorage.getItem("user") || "{}"
-    );
-
-    setUser((prev) => ({
-      ...prev,
+    return {
+      name: "",
+      email: "",
+      mobile: "",
+      createdAt: "",
+      uid: "NT-7741-AB",
+      plan: "PRO MEMBER",
       ...storedUser,
-    }));
-  }, []);
+    };
+  });
 
   const initial = user?.name?.charAt(0).toUpperCase() || "?";
 
@@ -76,7 +76,8 @@ export default function AccountSettings() {
 
   const handleLogout = () => {
     localStorage.removeItem("user");
-    window.location.href = "/login";
+    localStorage.removeItem("token");
+    navigate("/login");
   };
 
   return (

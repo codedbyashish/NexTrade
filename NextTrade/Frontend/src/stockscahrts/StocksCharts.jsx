@@ -1,13 +1,14 @@
-import React, { useEffect, useRef, memo } from "react";
+import { useEffect, useRef, memo } from "react";
 import styles from "./StockChart.module.css";
 
 function StockChart({ symbol = "NSE:RELIANCE", height = 450, theme = "dark" }) {
   const container = useRef(null);
 
   useEffect(() => {
-    if (!container.current) return;
+    const el = container.current;
+    if (!el) return;
 
-    container.current.innerHTML = "";
+    el.innerHTML = "";
 
     const script = document.createElement("script");
     script.src =
@@ -26,12 +27,10 @@ function StockChart({ symbol = "NSE:RELIANCE", height = 450, theme = "dark" }) {
       allow_symbol_change: true,
     });
 
-    container.current.appendChild(script);
+    el.appendChild(script);
 
     return () => {
-      if (container.current) {
-        container.current.innerHTML = "";
-      }
+      el.innerHTML = "";
     };
   }, [symbol, theme]);
 

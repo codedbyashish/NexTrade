@@ -1,4 +1,3 @@
-import React from 'react'
 import { useNavigate } from 'react-router-dom'
 import { CheckCircle2, TrendingUp } from "lucide-react";
 import styles from "./SIPSection.module.css";

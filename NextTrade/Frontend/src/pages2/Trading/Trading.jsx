@@ -1,4 +1,3 @@
-import React from "react";
 import { useTradingActivity } from "./hooks/useTradingActivity";
 import { closePosition } from "./services/tradingActivityService";
 import TradingHeader from "./Components/TradingHeader/TradingHeader";

@@ -1,5 +1,4 @@
 
-import React from "react";
 import { useContext, useState, createContext } from "react";
 
 const ThemeContext = createContext();
@@ -16,4 +15,5 @@ export const ThemeProvider = ({ children }) => {
 
 const useTheme = () => useContext(ThemeContext);
 
+// eslint-disable-next-line react-refresh/only-export-components
 export default useTheme;

@@ -1,4 +1,3 @@
-import React from "react";
 import { formatCurrency } from "../../utils/formatCurrency";
 import styles from "./PortfolioSummary.module.css";
 

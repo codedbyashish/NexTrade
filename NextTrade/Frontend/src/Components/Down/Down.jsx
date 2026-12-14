@@ -1,4 +1,3 @@
-import React from 'react'
 import './Down.module.css'
 
 const Down = (props) => {

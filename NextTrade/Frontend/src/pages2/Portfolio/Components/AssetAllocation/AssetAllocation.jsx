@@ -1,4 +1,3 @@
-import React from "react";
 import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip } from "recharts";     
 import { formatCurrency } from "../../utils/formatCurrency";
 import styles from "./AssetAllocation.module.css";

@@ -1,4 +1,3 @@
-import React from "react";
 import { useNavigate } from "react-router-dom";
 import { Briefcase, X } from "lucide-react";
 import { formatCurrency } from "../../../../utils/formatCurrency";

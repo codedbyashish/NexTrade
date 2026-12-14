@@ -1,4 +1,3 @@
-import React from "react";
 import styles from "./StatsRow.module.css";
 
 function StatCard({ label, value }) {

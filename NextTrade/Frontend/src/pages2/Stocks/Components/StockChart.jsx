@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, memo } from "react";
+import { useEffect, useRef, memo } from "react";
 import styles from "./StockChart.module.css";
 
 function StockChart({ symbol = "NSE:RELIANCE", height = 450, theme = "dark" }) {

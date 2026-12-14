@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { BarChart2, LayoutGrid, Rocket, Building2, ArrowRight, X } from "lucide-react";
 import styles from "./InvestmentOptions.module.css";

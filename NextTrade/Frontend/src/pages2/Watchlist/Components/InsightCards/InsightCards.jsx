@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import styles from "./InsightCards.module.css";
 
 function InsightCards({ quotes = {}, symbols = [] }) {

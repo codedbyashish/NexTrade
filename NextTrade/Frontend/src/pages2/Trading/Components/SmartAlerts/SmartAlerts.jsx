@@ -1,4 +1,3 @@
-import React from "react";
 import { Zap, ShieldCheck } from "lucide-react";
 import styles from "./SmartAlerts.module.css";
 

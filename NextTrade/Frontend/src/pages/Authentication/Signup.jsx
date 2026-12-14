@@ -1,7 +1,8 @@
-import React, { useState } from "react";
-import { Eye, EyeOff, Zap, ArrowRight, CircleCheck } from "lucide-react";
+import { useState } from "react";
+import { Eye, EyeOff, Zap, ArrowRight } from "lucide-react";
 import styles from "./Signup.module.css";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
+import { API_BASE_URL } from "../../config/api";
 
 const Signup = () => {
   const [showPassword, setShowPassword] = useState(false);
@@ -42,7 +43,7 @@ const Signup = () => {
     try {
       setLoading(true);
 
-      const res = await fetch("https://nextrade-backend-8bec.onrender.com/api/register", {
+      const res = await fetch(`${API_BASE_URL}/api/register`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -188,7 +189,7 @@ const Signup = () => {
 
             {/* LOGIN LINK */}
             <p className={styles.loginText}>
-              Already have account? <a href="/login">Login</a>
+              Already have account? <Link to="/login">Login</Link>
             </p>
           </form>
         </div>

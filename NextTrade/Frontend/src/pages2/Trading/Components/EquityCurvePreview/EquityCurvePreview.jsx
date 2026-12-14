@@ -1,4 +1,3 @@
-import React from "react";
 import { TrendingUp, ExternalLink } from "lucide-react";
 import styles from "./EquityCurvePreview.module.css";
 

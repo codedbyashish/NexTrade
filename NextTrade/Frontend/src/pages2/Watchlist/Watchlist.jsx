@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { getWatchlist, addToWatchlist, removeFromWatchlist } from "./Components/services/watchlistService";
 import { getstocksprice } from "../../api/stockapi";
 import WatchlistTable from "./Components/WatchlistTable/WatchlistTable";

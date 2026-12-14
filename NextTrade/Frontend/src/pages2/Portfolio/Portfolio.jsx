@@ -1,4 +1,3 @@
-import React from "react";
 import { usePortfolio } from "./hooks/usePortfolio";
 import PortfolioSummary from "./Components/PortfolioSummary/PortfolioSummary";
 import HoldingsTable from "./Components/HoldingsTable/HoldingsTable";

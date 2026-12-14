@@ -8,8 +8,8 @@ export function useTradingActivity() {
 
   const fetchData = useCallback(async () => {
     try {
-      setError("");
       const result = await getTradingActivity();
+      setError("");
       setData(result);
     } catch (err) {
       setError(err.message || "Failed to load trading activity");
@@ -19,9 +19,32 @@ export function useTradingActivity() {
   }, []);
 
   useEffect(() => {
-    fetchData();
+    let active = true;
+
+    const load = async () => {
+      try {
+        const result = await getTradingActivity();
+        if (active) {
+          setError("");
+          setData(result);
+        }
+      } catch (err) {
+        if (active) {
+          setError(err.message || "Failed to load trading activity");
+        }
+      } finally {
+        if (active) {
+          setLoading(false);
+        }
+      }
+    };
+
+    load();
     const interval = setInterval(fetchData, 10000);
-    return () => clearInterval(interval);
+    return () => {
+      active = false;
+      clearInterval(interval);
+    };
   }, [fetchData]);
 
   return { data, loading, error, refetch: fetchData };

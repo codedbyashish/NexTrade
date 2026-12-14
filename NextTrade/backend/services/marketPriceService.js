@@ -36,20 +36,15 @@ const getMarketPrice = async (symbol) => {
       return null;
     }
 
-    console.log("Fetching price for:", clean);
-
     const response = await finnhubClient.get("/quote", {
       params: { symbol: clean },
     });
 
     const data = response.data;
 
-    console.log("Finnhub response:", data);
-
     // Finnhub returns:
     // c = current price
     if (!data || typeof data.c !== "number" || data.c <= 0) {
-      console.log("Invalid price from API:", data);
       return null;
     }
 

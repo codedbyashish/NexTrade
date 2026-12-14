@@ -1,8 +1,6 @@
-import React from "react";
-import { Download, Plus } from "lucide-react";
 import styles from "./TradingHeader.module.css";
 
-function TradingHeader({ onExport, onNewTrade }) {
+function TradingHeader() {
   return (
     <div className={styles.header}>
       <div>

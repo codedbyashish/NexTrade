@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
+import { API_BASE_URL } from "../../config/api";
 import {
   Mail,
   Lock,
@@ -46,7 +47,7 @@ const Login = () => {
     try {
       setLoading(true);
 
-      const res = await fetch("https://nextrade-backend-8bec.onrender.com/api/login", {
+      const res = await fetch(`${API_BASE_URL}/api/login`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -80,7 +81,7 @@ const Login = () => {
       setTimeout(() => {
         navigate("/dashboard");
       }, 400);
-    } catch (err) {
+    } catch {
       setError("Backend not reachable");
     } finally {
       setLoading(false);
@@ -198,7 +199,7 @@ const Login = () => {
             
             <p className={styles.signupText}>
               Don't have an account?
-              <a href="/signup">Sign up</a>
+              <Link to="/signup">Sign up</Link>
             </p>
           </form>
         </div>

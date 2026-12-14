@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { useSearchParams } from "react-router-dom";
 import Stockheader from "./Components/Stockheader";
 import StatsRow from "./Components/Statsrow";
@@ -19,37 +19,31 @@ function Stocks() {
   const { darkmode } = useTheme();
   const [searchParams, setSearchParams] = useSearchParams();
 
- 
   const urlSymbol = searchParams.get("symbol");
-  const [symbol, setSymbolState] = useState(urlSymbol || "NASDAQ:META");
+  const [selectedSymbol, setSelectedSymbol] = useState("NASDAQ:META");
+  const symbol = urlSymbol || selectedSymbol;
 
   const [currentPrice, setCurrentPrice] = useState(0);
   const [quote, setQuote] = useState(null);
   const [profile, setProfile] = useState(null);
   const [financials, setFinancials] = useState(null);
-  const [priceLoading, setPriceLoading] = useState(true);
-  const [statsLoading, setStatsLoading] = useState(true);
-
-  // jab URL ka symbol change ho (naya card click), state ko sync karo
-  useEffect(() => {
-    if (urlSymbol && urlSymbol !== symbol) {
-      setSymbolState(urlSymbol);
-    }
-  }, [urlSymbol]);
+  const [loadedPriceTicker, setLoadedPriceTicker] = useState("");
+  const [loadedStatsTicker, setLoadedStatsTicker] = useState("");
 
   // jab SymbolSearch se manually symbol change ho, URL bhi update karo
   const setSymbol = (newSymbol) => {
-    setSymbolState(newSymbol);
+    setSelectedSymbol(newSymbol);
     setSearchParams({ symbol: newSymbol });
   };
 
   // "NASDAQ:META" -> "META" (Finnhub ko sirf ticker chahiye)
   const ticker = symbol.split(":").pop();
+  const priceLoading = loadedPriceTicker !== ticker;
+  const statsLoading = loadedStatsTicker !== ticker;
 
   // Live price + quote (har 10s) — Day Low/High isi quote se aata hai
   useEffect(() => {
     let active = true;
-    setPriceLoading(true);
 
     const fetchPrice = async () => {
       try {
@@ -61,7 +55,7 @@ function Stocks() {
       } catch (err) {
         console.error("Price fetch failed:", err);
       } finally {
-        if (active) setPriceLoading(false);
+        if (active) setLoadedPriceTicker(ticker);
       }
     };
 
@@ -76,7 +70,6 @@ function Stocks() {
   // Profile + Financials — ticker change pe ek baar
   useEffect(() => {
     let active = true;
-    setStatsLoading(true);
 
     const fetchStats = async () => {
       try {
@@ -91,7 +84,7 @@ function Stocks() {
       } catch (err) {
         console.error("Stats fetch failed:", err);
       } finally {
-        if (active) setStatsLoading(false);
+        if (active) setLoadedStatsTicker(ticker);
       }
     };
 

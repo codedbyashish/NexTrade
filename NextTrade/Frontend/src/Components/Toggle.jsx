@@ -1,7 +1,5 @@
-import React from "react";
 import { Sun, Moon } from "lucide-react";
 import useTheme from "../Context/ThemeContext";
-import style from "./Header.module.css";
 
 const ToggleTheme = () => {
   const { darkmode, toggleDarkmode } = useTheme();

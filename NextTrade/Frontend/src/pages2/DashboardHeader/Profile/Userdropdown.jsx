@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { User, LogOut, Settings, ChevronDown } from "lucide-react";
+import { User, LogOut, ChevronDown } from "lucide-react";
 import styles from "./UserDropdown.module.css";
 
 export default function UserDropdown() {
@@ -44,6 +44,7 @@ export default function UserDropdown() {
 
     // ✅ clear login session properly
     localStorage.removeItem("user");
+    localStorage.removeItem("token");
 
     navigate("/login");
   };

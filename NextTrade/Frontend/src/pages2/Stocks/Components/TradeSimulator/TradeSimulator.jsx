@@ -1,4 +1,5 @@
-import React, { useState } from "react";
+import { useState } from "react";
+import { API_BASE_URL } from "../../../../config/api";
 import styles from "./TradeSimulator.module.css";
 
 const FLAT_BROKERAGE = 20;
@@ -57,8 +58,8 @@ function TradeSimulator({ symbol = "AAPL", currentPrice = 0 }) {
 
       const url =
         mode === "buy"
-          ? "https://nextrade-backend-8bec.onrender.com/api/trade/buy"
-          : "https://nextrade-backend-8bec.onrender.com/api/trade/sell";
+          ? `${API_BASE_URL}/api/trade/buy`
+          : `${API_BASE_URL}/api/trade/sell`;
 
       const res = await fetch(url, {
         method: "POST",

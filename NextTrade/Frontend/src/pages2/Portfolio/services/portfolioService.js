@@ -1,4 +1,4 @@
-const API_BASE = import.meta.env.VITE_API_URL || "https://nextrade-backend-8bec.onrender.com";
+import { API_BASE_URL } from "../../../config/api";
 
 export async function getPortfolio() {
   const token = localStorage.getItem("token");
@@ -9,7 +9,7 @@ export async function getPortfolio() {
 
   let res;
   try {
-    res = await fetch(`${API_BASE}/api/portfolio`, {
+    res = await fetch(`${API_BASE_URL}/api/portfolio`, {
       method: "GET",
       headers: {
         "Content-Type": "application/json",
@@ -18,7 +18,7 @@ export async function getPortfolio() {
     });
   } catch (err) {
     // Network-level failure (server down, CORS, no connection, etc.)
-    throw new Error("Server not reachable");
+    throw new Error("Server not reachable", { cause: err });
   }
 
   const result = await res.json();

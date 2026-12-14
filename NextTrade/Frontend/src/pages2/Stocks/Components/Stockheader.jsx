@@ -1,4 +1,3 @@
-import React from "react";
 import styles from "./Stockheader.module.css";
 
 function StockHeader({ symbol, profile, quote, change, changePercent, loading }) {
