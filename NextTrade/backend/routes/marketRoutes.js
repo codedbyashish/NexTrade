@@ -7,6 +7,8 @@ const {
   getFinancials,
   getNews,
   getCandles,
+  getDirectory,
+  refreshDirectory,
   searchSymbols,
 } = require("../controller/marketController");
 
@@ -15,6 +17,8 @@ router.get("/profile", getProfile);
 router.get("/financials", getFinancials);
 router.get("/news", getNews);
 router.get("/candles", getCandles);
+router.get("/directory", getDirectory);
+router.post("/directory/refresh", refreshDirectory);
 router.get("/search", searchSymbols);
 
 module.exports = router;

@@ -1,4 +1,5 @@
 import axios from "axios";
+import { API_BASE_URL } from "../config/api";
 
 const finnhubClient = axios.create({
   baseURL: "https://finnhub.io/api/v1",
@@ -100,10 +101,46 @@ export const getCandles = async (symbol, days = 14) => {
   }
 };
 
+export const getStockDirectory = async ({
+  q = "",
+  exchange = "",
+  limit = 25,
+  offset = 0,
+} = {}) => {
+  if (!API_BASE_URL) return null;
+
+  try {
+    const response = await axios.get(`${API_BASE_URL}/api/market/directory`, {
+      params: { q, exchange, limit, offset },
+      timeout: 8000,
+    });
+    return response.data;
+  } catch {
+    return null;
+  }
+};
+
 export const searchSymbols = async (query) => {
+  const cleanQuery = (query || "").trim();
+  if (!cleanQuery) return [];
+
+  if (API_BASE_URL) {
+    try {
+      const response = await axios.get(`${API_BASE_URL}/api/market/search`, {
+        params: { q: cleanQuery },
+        timeout: 6000,
+      });
+      if (Array.isArray(response.data?.result)) {
+        return response.data.result;
+      }
+    } catch {
+      // Fall back to direct Finnhub search if backend route is unavailable
+    }
+  }
+
   try {
     const response = await finnhubClient.get("/search", {
-      params: { q: query },
+      params: { q: cleanQuery },
     });
 
     return response.data.result || [];

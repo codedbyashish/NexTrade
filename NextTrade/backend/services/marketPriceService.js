@@ -1,14 +1,17 @@
 const axios = require("axios");
+const { getOrSet } = require("./cacheService");
 
-const API_KEY = process.env.FINNHUB_API_KEY;
+const PRICE_CACHE_TTL_SECONDS = 15;
 
 // Finnhub client
-const finnhubClient = axios.create({
-  baseURL: "https://finnhub.io/api/v1",
-  params: {
-    token: API_KEY,
-  },
-});
+const getFinnhubClient = () =>
+  axios.create({
+    baseURL: "https://finnhub.io/api/v1",
+    params: {
+      token: process.env.FINNHUB_API_KEY,
+    },
+    timeout: 10000,
+  });
 
 /**
  * CLEAN SYMBOL FUNCTION
@@ -25,30 +28,34 @@ const cleanSymbol = (symbol) => {
 };
 
 /**
- * GET LIVE STOCK PRICE
+ * GET LIVE STOCK PRICE (cached for 15s via node-cache)
  */
 const getMarketPrice = async (symbol) => {
   try {
     const clean = cleanSymbol(symbol);
 
     if (!clean) {
-      console.log("Invalid symbol:", symbol);
       return null;
     }
 
-    const response = await finnhubClient.get("/quote", {
-      params: { symbol: clean },
-    });
+    const { value } = await getOrSet(
+      `price:${clean}`,
+      PRICE_CACHE_TTL_SECONDS,
+      async () => {
+        const response = await getFinnhubClient().get("/quote", {
+          params: { symbol: clean },
+        });
 
-    const data = response.data;
+        const data = response.data;
+        if (!data || typeof data.c !== "number" || data.c <= 0) {
+          return null;
+        }
 
-    // Finnhub returns:
-    // c = current price
-    if (!data || typeof data.c !== "number" || data.c <= 0) {
-      return null;
-    }
+        return data.c;
+      }
+    );
 
-    return data.c;
+    return value;
   } catch (error) {
     console.error(
       `❌ Price fetch failed for ${symbol}:`,
