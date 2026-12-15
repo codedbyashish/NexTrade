@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { Search } from "lucide-react";
 import { getStockDirectory, searchSymbols } from "../../../../api/stockapi";
 import styles from "./SymbolSearch.module.css";
 
@@ -101,23 +102,34 @@ function SymbolSearch({ onSelect }) {
   };
 
   return (
-    <div className={styles.wrapper} ref={wrapperRef}>
-      <form onSubmit={handleSubmit} className={styles.form}>
-        <input
-          className={styles.input}
-          placeholder="Search symbol or company (e.g. Apple, META, NSE:RELIANCE)"
-          value={query}
-          onFocus={() => setOpen(true)}
-          onChange={(e) => {
-            const val = e.target.value;
-            setQuery(val);
-            setOpen(true);
-            if (!val.trim()) setRemoteResults([]);
-          }}
-        />
-        <button type="submit" className={styles.searchBtn}>
-          Go
-        </button>
+    <search className={styles.wrapper} ref={wrapperRef}>
+      <form onSubmit={handleSubmit} className={styles.form} role="search">
+        <div className={styles.inputBox}>
+          <input
+            type="search"
+            name="symbol"
+            enterKeyHint="search"
+            spellCheck={false}
+            aria-label="Search stocks by symbol or company name"
+            className={styles.input}
+            placeholder="Search symbol or company (e.g. Apple, META, NSE:RELIANCE)"
+            value={query}
+            onFocus={() => setOpen(true)}
+            onChange={(e) => {
+              const val = e.target.value;
+              setQuery(val);
+              setOpen(true);
+              if (!val.trim()) setRemoteResults([]);
+            }}
+          />
+          <button
+            type="submit"
+            className={styles.searchBtn}
+            aria-label="Search stocks"
+          >
+            <Search size={18} aria-hidden="true" />
+          </button>
+        </div>
       </form>
 
       {open && options.length > 0 && (
@@ -144,7 +156,7 @@ function SymbolSearch({ onSelect }) {
           ))}
         </div>
       )}
-    </div>
+    </search>
   );
 }
 

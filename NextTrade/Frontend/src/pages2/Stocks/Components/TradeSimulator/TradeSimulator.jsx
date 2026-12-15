@@ -176,11 +176,11 @@ function TradeSimulator({ symbol = "AAPL", currentPrice = 0 }) {
           />
 
           <div className={styles.stepper}>
-            <button onClick={incQty} type="button">
+            <button onClick={incQty} type="button" className={styles.stepBtn} aria-label="Increase quantity">
               +
             </button>
 
-            <button onClick={decQty} type="button">
+            <button onClick={decQty} type="button" className={styles.stepBtn} aria-label="Decrease quantity">
               −
             </button>
           </div>

@@ -10,19 +10,14 @@
 
 .contentGrid {
   display: grid;
-  grid-template-columns: 1fr 320px;
+  grid-template-columns: minmax(0, 1fr) 320px;
   gap: 20px;
   align-items: start;
 }
 
-.leftCol {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-  min-width: 0; /* prevents chart overflow on grid */
-}
-
 .chartCard {
+  grid-column: 1;
+  min-width: 0;
   background: var(--card-bg);
   border: 1px solid var(--border-color);
   border-radius: 14px;
@@ -31,13 +26,22 @@
 }
 
 .statsCard {
+  grid-column: 1;
+  min-width: 0;
   background: var(--card-bg);
   border: 1px solid var(--border-color);
   border-radius: 14px;
   padding: 16px;
 }
 
+.insightsSection {
+  grid-column: 1;
+  min-width: 0;
+}
+
 .rightCol {
+  grid-column: 2;
+  grid-row: 1 / span 3;
   display: flex;
   flex-direction: column;
 }
@@ -47,18 +51,22 @@
   top: 20px;
 }
 
-/* Tablet */
+/* Tablet & Mobile: Buy/Sell card sits directly below the graph */
 @media (max-width: 1024px) {
   .contentGrid {
     grid-template-columns: 1fr;
   }
 
-  .tradeSticky {
-    position: static;
+  .chartCard,
+  .rightCol,
+  .statsCard,
+  .insightsSection {
+    grid-column: 1;
+    grid-row: auto;
   }
 
-  .rightCol {
-    order: 3;
+  .tradeSticky {
+    position: static;
   }
 }
 

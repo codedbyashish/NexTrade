@@ -1,35 +1,62 @@
 .wrapper {
+  display: block;
   position: relative;
-  max-width: 400px;
+  max-width: 440px;
+  width: 100%;
 }
 
 .form {
   display: flex;
-  gap: 8px;
+}
+
+.inputBox {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  overflow: hidden;
+  transition: border-color 0.2s;
+}
+
+.inputBox:focus-within {
+  border-color: var(--brand-green);
 }
 
 .input {
   flex: 1;
-  background: var(--bg-secondary);
-  border: 1px solid var(--border-color);
-  border-radius: 10px;
+  min-width: 0;
+  background: transparent;
+  border: none;
   padding: 10px 12px;
   color: var(--text-primary);
   font-size: 0.9rem;
+  outline: none;
 }
 
 .searchBtn {
-  background: var(--brand-green);
-  color: var(--btn-text-on-green);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 42px;
+  min-height: 40px;
+  background: transparent;
+  color: var(--text-secondary);
   border: none;
-  border-radius: 10px;
-  padding: 0 16px;
-  font-weight: 700;
+  padding: 0 12px;
   cursor: pointer;
+  transition: color 0.2s, background-color 0.2s;
 }
 
 .searchBtn:hover {
-  background: var(--brand-green-hover);
+  color: var(--brand-green);
+  background: rgba(34, 197, 94, 0.08);
+}
+
+.searchBtn:focus-visible {
+  outline: 2px solid var(--brand-green);
+  outline-offset: -2px;
 }
 
 .dropdown {

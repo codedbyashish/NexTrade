@@ -109,30 +109,31 @@ function Stocks() {
         />
 
         <div className={styles.contentGrid}>
-          <div className={styles.leftCol}>
-            <div className={styles.chartCard}>
-              <StockChart
-                symbol={symbol}
-                height={450}
-                theme={darkmode ? "dark" : "light"}
-              />
-            </div>
-            <div className={styles.statsCard}>
-              <StatsRow
-                quote={quote}
-                profile={profile}
-                financials={financials}
-                loading={statsLoading}
-              />
-            </div>
-
-            <PerformanceInsights ticker={ticker} profile={profile} />
+          <div className={styles.chartCard}>
+            <StockChart
+              symbol={symbol}
+              height={450}
+              theme={darkmode ? "dark" : "light"}
+            />
           </div>
 
           <div className={styles.rightCol}>
             <div className={styles.tradeSticky}>
               <TradeSimulator symbol={symbol} currentPrice={currentPrice} />
             </div>
+          </div>
+
+          <div className={styles.statsCard}>
+            <StatsRow
+              quote={quote}
+              profile={profile}
+              financials={financials}
+              loading={statsLoading}
+            />
+          </div>
+
+          <div className={styles.insightsSection}>
+            <PerformanceInsights ticker={ticker} profile={profile} />
           </div>
         </div>
       </div>
