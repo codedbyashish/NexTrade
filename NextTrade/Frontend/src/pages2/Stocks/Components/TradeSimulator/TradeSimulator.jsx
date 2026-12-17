@@ -237,7 +237,7 @@ function TradeSimulator({ symbol = "AAPL", currentPrice = 0 }) {
       {/* SELL RESULT */}
       {result && (
         <p className={result.profitLoss >= 0 ? styles.profit : styles.loss}>
-          {result.profitLoss >= 0 ? "Profit" : "Loss"}: ₹
+          {result.profitLoss >= 0 ? "Profit" : "Loss"}: $
           {Math.abs(result.profitLoss).toFixed(2)}
         </p>
       )}

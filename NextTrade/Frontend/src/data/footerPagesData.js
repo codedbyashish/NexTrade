@@ -1,3 +1,6 @@
+export const FOOTER_DISCLAIMER =
+  "NexTrade is an educational and portfolio demonstration project. It is not a registered stockbroker or investment advisory platform. No real-money transactions are conducted through this website.";
+
 export const LANDING_FOOTER_COLUMNS = [
   {
     title: "Company",
@@ -227,7 +230,7 @@ export const FOOTER_PAGES = {
     highlights: [
       { label: "Available Funds", value: "5,000+" },
       { label: "Commission", value: "0% Direct Plans" },
-      { label: "Min Monthly SIP", value: "$10 / ₹500" },
+      { label: "Min Monthly SIP", value: "$10" },
       { label: "Flexibility", value: "Pause Anytime" },
     ],
     sections: [

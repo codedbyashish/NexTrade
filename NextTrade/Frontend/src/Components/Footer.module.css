@@ -135,6 +135,13 @@
   color: var(--muted-text);
 }
 
+.disclaimer {
+  margin: 14px 0 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--text-primary);
+}
+
 .bottomIcons {
   display: flex;
   gap: 10px;

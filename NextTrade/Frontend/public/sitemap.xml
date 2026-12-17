@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>/</loc><changefreq>daily</changefreq><priority>1.0</priority></url>
+  <url><loc>/about</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>/careers</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>/contact</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>/press</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>/products/stocks</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>/products/mutual-funds</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>/products/fno</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>/products/us-stocks</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>/help</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>/pricing</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>/api-docs</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>/market-status</loc><changefreq>hourly</changefreq><priority>0.8</priority></url>
+  <url><loc>/trading-rules</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>/privacy</loc><changefreq>yearly</changefreq><priority>0.5</priority></url>
+  <url><loc>/terms</loc><changefreq>yearly</changefreq><priority>0.5</priority></url>
+  <url><loc>/compliance</loc><changefreq>yearly</changefreq><priority>0.5</priority></url>
+  <url><loc>/disclaimer</loc><changefreq>yearly</changefreq><priority>0.5</priority></url>
+  <url><loc>/login</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>/signup</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+</urlset>

@@ -24,23 +24,24 @@ const LandingPage = () => {
 
   return (
     <>
-    <Header/>
-    <div className={style.hero}>
-      <div className={style.heroInner}>
-        <div className={style.leftContent}>
-          <div className={style.inv}>
-            <li className={style.dot}></li>
-            <p>#1 RATED INVESTMENT APP IN INDIA</p>
-          </div>
+      <Header />
+      <main>
+        <div className={style.hero}>
+          <div className={style.heroInner}>
+            <div className={style.leftContent}>
+              <div className={style.inv}>
+                <li className={style.dot}></li>
+                <p>#1 RATED INVESTMENT APP</p>
+              </div>
 
-          <div className={style.mainContent}>
-            <h2>
-              NexTrade{" "}
-              <span>
-                your <br /> wealth
-              </span>
-            </h2>
-          </div>
+              <div className={style.mainContent}>
+                <h1>
+                  NexTrade{" "}
+                  <span>
+                    your <br /> wealth
+                  </span>
+                </h1>
+              </div>
 
           <div className={style.smallpara}>
             <p>
@@ -91,6 +92,7 @@ const LandingPage = () => {
     <Trusted/>
     <InvestmentCards/>
     <Sip/>
+      </main>
     <Footer/>
      </>
   );

@@ -66,7 +66,7 @@ function OrderHistory({ orders }) {
                     </span>
                   </td>
                   <td>{o.qty}</td>
-                  <td>₹{o.price.toFixed(2)}</td>
+                  <td>${o.price.toFixed(2)}</td>
                   <td>
                     <span className={styles.statusCell}>
                       <span

@@ -25,9 +25,9 @@ const Trusted = () => {
     <div className={style.trustsection}>
       
       <p className={style.trustlabel}>JOIN THE REVOLUTION</p>
-      <h1 className={style.trustheading}>
-        Trusted by 1,3{num.a},8{num.b},5{num.c}6+ Indians
-      </h1>
+      <h2 className={style.trustheading}>
+        Trusted by 1,3{num.a},8{num.b},5{num.c}6+ Traders
+      </h2>
     </div>
   );
 };

@@ -1,5 +1,5 @@
 import { Link, useLocation } from "react-router-dom";
-import { TERMINAL_FOOTER_COLUMNS } from "../../../data/footerPagesData";
+import { FOOTER_DISCLAIMER, TERMINAL_FOOTER_COLUMNS } from "../../../data/footerPagesData";
 import styles from "./PageFooter.module.css";
 
 function PageFooter() {
@@ -43,6 +43,7 @@ function PageFooter() {
         <span className={styles.copyright}>
           © {year} NexTrade. All rights reserved.
         </span>
+        <p className={styles.disclaimer}>{FOOTER_DISCLAIMER}</p>
       </div>
     </footer>
   );

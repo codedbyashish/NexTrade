@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { LANDING_FOOTER_COLUMNS } from "../data/footerPagesData";
+import { FOOTER_DISCLAIMER, LANDING_FOOTER_COLUMNS } from "../data/footerPagesData";
 import styles from "./Footer.module.css";
 
 function LinkColumn({ title, items }) {
@@ -92,6 +92,8 @@ function Footer() {
             </a>
           </div>
         </div>
+
+        <p className={styles.disclaimer}>{FOOTER_DISCLAIMER}</p>
       </div>
     </footer>
   );

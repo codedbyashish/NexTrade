@@ -74,7 +74,7 @@
   flex-shrink: 0;
 }
 
-.mainContent h2 {
+.mainContent h1 {
   font-size: 52px;
   font-weight: 800;
   line-height: 1.1;
@@ -83,7 +83,7 @@
   animation: fadeInUp 0.6s ease-out 0.15s both;
 }
 
-.mainContent h2 span {
+.mainContent h1 span {
   color: var(--brand-green);
 }
 
@@ -329,7 +329,7 @@
     gap: 28px;
   }
 
-  .mainContent h2 {
+  .mainContent h1 {
     font-size: 32px;
   }
 
@@ -364,7 +364,7 @@
 @media (prefers-reduced-motion: reduce) {
   .leftContent,
   .inv,
-  .mainContent h2,
+  .mainContent h1,
   .smallpara p,
   .btnRow,
   .page,

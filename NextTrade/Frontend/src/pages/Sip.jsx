@@ -18,14 +18,14 @@ const Sip = () => {
       <section className={styles.section}>
 
         <div className={styles.left}>
-          <h1 className={styles.heading}>
+          <h2 className={styles.heading}>
             Build wealth,{" "}
             <span className={styles.highlight}>SIP by <br /> SIP.</span>
-          </h1>
+          </h2>
 
           <p className={styles.subtext}>
             Set up automatic monthly investments in over 5,000+ mutual funds.
-            Commission-free direct plans to save you lakhs in the long run.
+            Commission-free direct plans to save you thousands in the long run.
           </p>
 
           <ul className={styles.featureList}>

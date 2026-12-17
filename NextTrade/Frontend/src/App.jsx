@@ -8,6 +8,7 @@ import Login from "./pages/Authentication/Login";
 import Signup from "./pages/Authentication/Signup";
 
 import useTheme, { ThemeProvider } from "./Context/ThemeContext";
+import { applyRouteSeo } from "./utils/seo";
 
 const InfoPage = lazy(() => import("./pages/InfoPage/InfoPage"));
 const Dashboard = lazy(() => import("./pages2/Dashboard"));
@@ -28,6 +29,7 @@ function RootLayout() {
 
   useEffect(() => {
     window.scrollTo(0, 0);
+    applyRouteSeo(pathname);
   }, [pathname]);
 
   return (
