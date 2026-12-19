@@ -43,178 +43,71 @@ Built with the MERN stack, featuring live market data, portfolio tracking, and a
 - [License](#license)
 - [Author](#author)
 
+
+<div align="center">
+
+# 📈 NexTrade
+
+**A full-stack paper trading platform built with the MERN stack**
+
+Practice trading with live market data, track a virtual portfolio, and learn the markets without risking real money.
+
+![React](https://img.shields.io/badge/React-61DAFB?style=for-the-badge&logo=react&logoColor=black)
+![Vite](https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white)
+![Node.js](https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)
+![Express](https://img.shields.io/badge/Express-000000?style=for-the-badge&logo=express&logoColor=white)
+![MongoDB](https://img.shields.io/badge/MongoDB-47A248?style=for-the-badge&logo=mongodb&logoColor=white)
+![JWT](https://img.shields.io/badge/Auth-JWT-000000?style=for-the-badge&logo=jsonwebtokens&logoColor=white)
+
+</div>
+
 ---
 
-io valuation, available cash balance, profit/loss calculations, and asset allocation
-
-📈 Trading Activity
-
-Active positions, execution analytics, and complete order history
-
-⭐ Watchlist
-
-Track favorite stocks, price movements, daily percentage changes, and trend sparklines
-
-🙍 User Profile
-
-Profile management, avatar upload, and inline profile editing
-
-🌗 Theme Management
-
-Persistent dark and light themes using React Context API
-
-📱 Responsive Interface
-
-Modern interface designed for different screen sizes
-
-🛠️ Tech Stack
-
-🎨 Frontend
-
-Technology
-
-Purpose
-
-React.js
-
-Component-based user interface
-
-Vite
-
-Frontend development and build tooling
-
-React Router v6
-
-Client-side routing and navigation
-
-Tailwind CSS v4
-
-Utility-first styling
-
-CSS Modules
-
-Component-level styling
-
-React Context API
-
-Global theme management
-
-Axios
-
-HTTP requests and API communication
-
-Lucide React
-
-User interface icons
-
-TradingView Advanced Chart Widget
-
-Interactive financial charts
-
-⚙️ Backend
-
-Technology
-
-Purpose
-
-Node.js
-
-Server-side JavaScript runtime
-
-Express.js
-
-RESTful API development
-
-MongoDB
-
-NoSQL database
-
-Mongoose
-
-Database schemas and object modeling
-
-JWT
-
-Token-based authentication
-
-MVC Architecture
-
-Separation of application responsibilities
-
-Express Middleware
-
-Authentication and request processing
-
-🔌 External Services
-
-Service
-
-Purpose
-
-Finnhub API
-
-Stock quotes, company profiles, and financial market data
-
-TradingView
-
-Financial chart visualization
-
-☁️ Deployment
-
-Layer
-
-Platform
-
-Frontend
-
-Render
-
-Backend
-
-Render
-
-Database
-
-MongoDB
-
-🏗️ System Architecture
-
-NexTrade follows a client-server architecture with a modular backend and RESTful API communication.
-
-                 ┌──────────────────────┐
-                 │    React Frontend    │
-                 │   React + Vite       │
-                 └──────────┬───────────┘
-                            │
-                      HTTP / Axios
-                            │
-                 ┌──────────▼───────────┐
-                 │    Express Server    │
-                 │       Node.js        │
-                 └──────────┬───────────┘
-                            │
-                 ┌──────────▼───────────┐
-                 │   JWT Middleware     │
-                 └──────────┬───────────┘
-                            │
-                 ┌──────────▼───────────┐
-                 │     Controllers      │
-                 └──────────┬───────────┘
-                            │
-                 ┌──────────▼───────────┐
-                 │      Services        │
-                 └──────────┬───────────┘
-                            │
-                 ┌──────────▼───────────┐
-                 │  MongoDB + Mongoose  │
-                 └──────────────────────┘
-
-The frontend also integrates Finnhub for market data and TradingView for financial chart visualization.
-
-A centralized backend market data service with in-memory caching is planned to improve API efficiency and protect external API credentials.
-
-📂 Project Structure
-
+## 📑 Table of Contents
+
+- [About](#-about)
+- [Features](#-features)
+- [Tech Stack](#-tech-stack)
+- [Project Structure](#-project-structure)
+- [Getting Started](#-getting-started)
+- [Application Routes](#️-application-routes)
+- [Performance and Caching](#-performance-and-caching)
+- [Security](#️-security)
+- [Roadmap](#-roadmap)
+- [Disclaimer](#️-disclaimer)
+- [Authors](#-authors)
+
+---
+
+## 📖 About
+
+NexTrade is an educational paper trading simulation platform. Users can browse stocks, analyze interactive charts, build watchlists, and manage a virtual portfolio using market data from Finnhub.
+
+A centralized backend market data service with in-memory caching is planned to improve API efficiency and keep external API credentials off the client.
+
+## ✨ Features
+
+- 🔐 **Authentication:** secure signup and login with JWT
+- 📊 **Market dashboard:** overview of market activity and trading tools
+- 📉 **Stock details:** interactive financial charts and a trading panel
+- 💼 **Portfolio:** holdings management and valuation
+- 🔄 **Trading:** active positions and trade history
+- ⭐ **Watchlist:** personalized list of tracked stocks
+- 🌗 **Theming:** global theme management via Context API
+
+## 🧰 Tech Stack
+
+| Layer | Technologies |
+|-------|--------------|
+| Frontend | React, Vite, Context API |
+| Backend | Node.js, Express.js |
+| Database | MongoDB, Mongoose |
+| Authentication | JSON Web Tokens (JWT) |
+| Market Data | Finnhub API |
+
+## 📂 Project Structure
+
+```
 NexTrade/
 │
 ├── Frontend/
@@ -247,132 +140,101 @@ NexTrade/
 │   └── package.json
 │
 └── README.md
+```
 
-🚀 Getting Started
+## 🚀 Getting Started
 
-Follow the instructions below to run NexTrade locally.
+### 📋 Prerequisites
 
-📋 Prerequisites
+- [Node.js](https://nodejs.org/) v18 or higher
+- npm
+- MongoDB (local instance or [Atlas](https://www.mongodb.com/atlas) cluster)
+- [Finnhub API key](https://finnhub.io/)
+- Git
 
-Node.js v18 or higher
+### 📥 1. Clone the Repository
 
-npm
-
-MongoDB — local instance or Atlas cluster
-
-Finnhub API Key
-
-Git
-
-📥 Clone the Repository
-
+```bash
 git clone https://github.com/codedbyashish/NexTrade.git
-
 cd NexTrade
+```
 
-⚙️ Backend Setup
+### ⚙️ 2. Set Up the Backend
 
-Navigate to the backend directory:
-
+```bash
 cd backend
 npm install
+```
 
-Create a .env file inside the backend directory:
+Create a `.env` file in the `backend` directory:
 
+```env
 PORT=5000
 MONGO_URI=your_mongodb_connection_string
 JWT_SECRET=your_jwt_secret
+```
 
-Start the backend server:
+Start the server:
 
+```bash
 node server.js
+```
 
-The backend will be available at:
+The backend runs at **http://localhost:5000**.
 
-http://localhost:5000
+### 🎨 3. Set Up the Frontend
 
-🎨 Frontend Setup
+In a new terminal, from the project root:
 
-Open a new terminal from the project root:
-
+```bash
 cd Frontend
 npm install
+```
 
-Create a .env file inside the frontend directory:
+Create a `.env` file in the `Frontend` directory:
 
+```env
 VITE_FINNHUB_API_KEY=your_finnhub_api_key
 VITE_API_BASE_URL=http://localhost:5000
+```
 
-Start the frontend development server:
+Start the development server:
 
+```bash
 npm run dev
+```
 
-The application will be available at:
+The app runs at **http://localhost:5173**.
 
-http://localhost:5173
+## 🗺️ Application Routes
 
-🗺️ Application Routes
+| Route | Description |
+|-------|-------------|
+| `/` | Landing page |
+| `/login` | User login |
+| `/signup` | User registration |
+| `/dashboard` | Market overview and trading dashboard |
+| `/dashboard/stocks?symbol=EXCHANGE:TICKER` | Stock details, charts, and trading panel |
+| `/dashboard/portfolio` | Portfolio management and valuation |
+| `/dashboard/trading` | Active positions and trading history |
+| `/dashboard/watchlist` | Personalized stock watchlist |
 
-Route
+## ⚡ Performance and Caching
 
-Description
+### Current Approach
 
-/
+- Reusable React components
+- Centralized API utilities
+- Global theme management with Context API
+- Modular backend services
+- Structured database models
+- Vite-based frontend build optimization
 
-Landing page
+### Planned: Server-Side In-Memory Caching
 
-/login
+NexTrade plans to use [node-cache](https://www.npmjs.com/package/node-cache) for server-side caching, with no Redis or extra infrastructure required. Frequently requested market data will be held briefly in server memory, reducing redundant Finnhub requests and improving response times.
 
-User login
-
-/signup
-
-User registration
-
-/dashboard
-
-Market overview and trading dashboard
-
-/dashboard/stocks?symbol=EXCHANGE:TICKER
-
-Stock details, charts, and trading panel
-
-/dashboard/portfolio
-
-Portfolio management and valuation
-
-/dashboard/trading
-
-Active positions and trading history
-
-/dashboard/watchlist
-
-Personalized stock watchlist
-
-⚡ Performance and Optimization
-
-NexTrade is designed with a modular frontend and backend architecture to support maintainability and future performance improvements.
-
-Current Approach
-
-Reusable React components
-
-Centralized API utilities
-
-Global theme management using Context API
-
-Modular backend services
-
-Structured database models
-
-Vite-based frontend build optimization
-
-Planned In-Memory Caching
-
-NexTrade plans to integrate Node-cache for server-side caching without requiring Redis or additional infrastructure.
-
-The caching layer will temporarily store frequently requested market data in server memory, reducing redundant Finnhub API requests and improving response times.
-
+```
 React Frontend
        │
        ▼
@@ -382,7 +244,7 @@ Express REST API
 Market Data Service
        │
        ▼
-In-Memory Cache (Node-cache)
+In-Memory Cache (node-cache)
        │
        ├── Cache Hit ──► Return Cached Data
        │
@@ -393,164 +255,93 @@ In-Memory Cache (Node-cache)
                               │
                               ▼
                         Return Data
+```
 
-Proposed Cache Expiration Strategy
+### Proposed Cache Expiration
 
-Market Data
+| Market Data | Cache Duration |
+|-------------|----------------|
+| Stock quotes | 15 seconds |
+| Watchlist quotes | 15 seconds |
+| Top gainers and losers | 60 seconds |
+| Most traded stocks | 60 seconds |
+| Stock search results | 10 minutes |
+| Historical market data | 5 minutes |
+| Financial statistics | 1 hour |
+| Company profiles | 24 hours |
+| Trade execution prices | Always fresh (not cached) |
+| User balances | Always fresh from the database (not cached) |
 
-Cache Duration
+### Expected Benefits
 
-Stock quotes
+- Reduced third-party API consumption
+- Faster API response times
+- Lower risk of exceeding Finnhub rate limits
+- Improved dashboard and watchlist performance
+- Fewer redundant network requests
+- No additional Redis infrastructure
 
-15 seconds
+> **Note:** In-memory caching is process-specific and resets whenever the backend server restarts.
 
-Watchlist quotes
+## 🛡️ Security
 
-15 seconds
+NexTrade uses JWT-based authentication and middleware to protect application functionality.
 
-Top gainers and losers
+**Current practices**
 
-60 seconds
+- JWT-based user authentication
+- Protected backend endpoints
+- Environment-based configuration
+- User-specific portfolio and trading data
 
-Most traded stocks
+**Planned improvements**
 
-60 seconds
+- Input validation and sanitization
+- API rate limiting
+- Secure server-side management of external API credentials
+- Improved authentication session persistence
 
-Stock search results
+> **⚠️ Important:** Vite environment variables prefixed with `VITE_` are exposed to the browser. Moving Finnhub requests to the backend is planned so the API key is no longer included in the frontend bundle. Until then, use a personal, non-sensitive API key and never commit your `.env` files.
 
-10 minutes
+## 🔮 Roadmap
 
-Historical market data
+### Performance and Scalability
+- [ ] Server-side in-memory caching with node-cache
+- [ ] Centralized Finnhub market data service
+- [ ] API rate limiting with `express-rate-limit`
+- [ ] Frontend API caching with TanStack Query
+- [ ] Database query and indexing optimization
 
-5 minutes
+### Authentication and Security
+- [ ] JWT-based frontend session persistence
+- [ ] Secure backend proxy for the Finnhub API
+- [ ] Refresh token implementation
+- [ ] Enhanced request validation
 
-Financial statistics
+### Trading Features
+- [ ] Real-time price updates via WebSockets
+- [ ] Advanced order types (limit and stop-loss)
+- [ ] Price alerts and notifications
+- [ ] Advanced portfolio performance analytics
+- [ ] Historical portfolio performance charts
 
-1 hour
+## ⚠️ Disclaimer
 
-Company profiles
+NexTrade is an **educational paper trading simulation platform**.
 
-24 hours
+- It does not execute real financial transactions or connect to brokerage accounts.
+- It does not provide investment advice.
+- Market data comes from third-party services and may be delayed, incomplete, or subject to API limitations.
+- It should not be used for actual financial or investment decisions.
 
-Trade execution prices
+## 👨‍💻 Authors
 
-Fresh data
+| | Role | Responsibilities | GitHub |
+|---|------|------------------|--------|
+| **Ashish** | Frontend Developer | Frontend development, UI design, financial chart integration, client-side functionality | [@codedbyashish](https://github.com/codedbyashish) |
+| **Harshdeep Singh** | Backend Developer | Backend architecture, REST API development, database modeling, authentication, server-side business logic | [@Code-by-Harshdeep](https://github.com/Code-by-Harshdeep) |
 
-User balances
-
-Fresh database data
-
-Expected Benefits
-
-Reduced third-party API consumption
-
-Faster API response times
-
-Lower risk of exceeding Finnhub API rate limits
-
-Improved dashboard and watchlist performance
-
-Reduced redundant network requests
-
-No additional Redis infrastructure
-
-In-memory caching is process-specific and resets whenever the backend server restarts.
-
-🛡️ Security
-
-NexTrade uses JWT-based authentication and authentication middleware to support protected application functionality.
-
-Security practices and planned improvements include:
-
-JWT-based user authentication
-
-Protected backend endpoints
-
-Environment-based configuration
-
-User-specific portfolio and trading data
-
-Input validation and sanitization
-
-API rate limiting
-
-Secure server-side management of external API credentials
-
-Improved authentication session persistence
-
-Note: Vite environment variables prefixed with VITE_ are exposed to the browser. Moving Finnhub requests to the backend is planned to prevent exposing the API key in the frontend bundle.
-
-🔮 Roadmap
-
-Performance and Scalability
-
-Server-side in-memory caching using Node-cache
-
-Centralized Finnhub market data service
-
-API rate limiting using express-rate-limit
-
-Frontend API caching using TanStack Query
-
-Database query and indexing optimization
-
-Authentication and Security
-
-JWT-based frontend session persistence
-
-Secure backend proxy for Finnhub API
-
-Refresh token implementation
-
-Enhanced request validation
-
-Trading Features
-
-Real-time stock price updates using WebSockets
-
-Advanced order types — limit and stop-loss
-
-Price alerts and notifications
-
-Advanced portfolio performance analytics
-
-Historical portfolio performance charts
-
-Development and Deployment
-
-Unit and integration testing
-
-Swagger/OpenAPI documentation
-
-Docker containerization
-
-CI/CD pipeline for automated deployment
-
-Application logging and monitoring
-
-⚠️ Disclaimer
-
-NexTrade is an educational and paper trading simulation platform.
-
-It does not execute real financial transactions, connect to brokerage accounts, or provide investment advice.
-
-Market data is provided through third-party services and may be delayed, incomplete, or subject to API limitations.
-
-The platform should not be used for actual financial or investment decisions.
-
-👨‍💻 Authors
-
-Ashish — Frontend Developer
-
-Responsible for frontend development, user interface design, financial chart integration, and client-side application functionality.
-
-GitHub: @codedbyashish
-
-Harshdeep Singh — Backend Developer
-
-Responsible for backend architecture, REST API development, database modeling, authentication, and server-side business logic.
-
-GitHub: @Code-by-Harshdeep
+---
 
 <div align="center">
 
@@ -558,5 +349,4 @@ Built with ❤️ using the MERN Stack
 
 ⭐ If you find NexTrade interesting, consider giving the repository a star!
 
-</div>
 </div>
